@@ -56,7 +56,10 @@ local methods = {
     GetNormalTexture = function() return NewWidget("Texture") end,
     GetEffectiveScale = function() return 1 end,
     GetPoint = function() return "CENTER", nil, "CENTER", 0, 0 end,
-    CreateTexture = function() return NewWidget("Texture") end,
+    CreateTexture = function(self) local t = NewWidget("Texture"); t.parent = self; return t end,
+    CreateAnimationGroup = function() return NewWidget("AnimationGroup") end,  -- LibDBIcon
+    CreateAnimation = function() return NewWidget("Animation") end,
+    GetParent = function(self) return self.parent end,
     CreateFontString = function() return NewWidget("FontString") end,
     -- the themed settings panel's slider (Widgets.lua)
     GetThumbTexture = function(self) if not rawget(self, "thumb") then self.thumb = NewWidget("Texture") end; return self.thumb end,
@@ -343,9 +346,12 @@ local function Fire(event, ...)
         if f.events and f.events[event] and f.scripts.OnEvent then f.scripts.OnEvent(f, event, ...) end
     end
 end
+-- the vendored libraries (Libs/) expect these WoW string/table globals
+strmatch = string.match
+if not rawget(_G, "wipe") then wipe = function(t) for k in pairs(t) do t[k] = nil end return t end end
 for line in io.lines("ForeverAlts.toc") do
     if line:match("%.lua$") then
-        local chunk = assert(loadfile(line))
+        local chunk = assert(loadfile((line:gsub("\\", "/"))))
         chunk("ForeverAlts", ns)
     end
 end
