@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v1.0.1
 - The minimap button now works with addons that gather minimap buttons, such as Leatrix Plus ("Combine addon buttons"), HidingBar or ElvUI, which showed "This is a custom button" in place of its tooltip. It now uses the standard LibDBIcon library, and keeps its place on the minimap
 
 ## v1.0.0
